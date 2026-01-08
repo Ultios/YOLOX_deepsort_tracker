@@ -28,10 +28,8 @@ class Detector():
         self.model = self.exp.get_model()
         self.model.to(self.device)
         self.model.eval()
-        checkpoint = torch.load(ckpt, map_location="cpu")
+        checkpoint = torch.load(ckpt, map_location=self.device)
         self.model.load_state_dict(checkpoint["model"])
-
-
 
     def detect(self, raw_img, visual=True, conf=0.5):
         info = {}
